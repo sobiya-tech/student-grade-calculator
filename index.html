@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GradeFlow | Student Analytics</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #20263b;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #171c35;
+    color: white;
+    padding: 30px 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 45px;
+    color: #8c9eff;
+}
+
+.logo span {
+    color: white;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #929ab7;
+    margin: 25px 10px 12px;
+    letter-spacing: 1px;
+}
+
+.menu-item {
+    padding: 13px;
+    margin-bottom: 8px;
+    border-radius: 9px;
+    color: #c5cbe0;
+    font-size: 14px;
+}
+
+.menu-item.active {
+    background: #35417b;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: 100px;
+    font-size: 12px;
+    color: #929ab7;
+    line-height: 1.8;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar h2 {
+    font-size: 24px;
+}
+
+.profile {
+    background: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #858ba0;
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px #20263b08;
+}
+
+.card small {
+    color: #858ba0;
+}
+
+.card h2 {
+    font-size: 28px;
+    margin-top: 12px;
+    color: #303d80;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px #20263b08;
+}
+
+.panel h3 {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0e3ed;
+    border-radius: 8px;
+    margin-bottom: 17px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #596be0;
+}
+
+.subject-row {
+    display: grid;
+    grid-template-columns: 1fr 100px;
+    gap: 12px;
+}
+
+.subject-row input {
+    margin-bottom: 12px;
+}
+
+button {
+    border: none;
+    padding: 12px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.primary {
+    background: #5265d9;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.secondary {
+    background: #edf0ff;
+    color: #4658c5;
+    margin-bottom: 15px;
+}
+
+.result {
+    display: none;
+    margin-top: 22px;
+    background: #f5f6ff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.result h2 {
+    color: #5265d9;
+    font-size: 27px;
+    margin: 10px 0;
+}
+
+.result p {
+    margin: 9px 0;
+    font-size: 14px;
+}
+
+.result-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.result-actions button {
+    flex: 1;
+}
+
+.bar {
+    height: 10px;
+    background: #e9ebf5;
+    border-radius: 10px;
+    margin: 15px 0 22px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0;
+    background: #6475e7;
+    border-radius: 10px;
+    transition: width 0.5s;
+}
+
+.note {
+    font-size: 12px;
+    color: #8b91a4;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+@media(max-width: 850px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h2 {
+        font-size: 19px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">Grade<span>Flow.</span></div>
+
+    <div class="menu-title">MAIN MENU</div>
+    <div class="menu-item active">▦ Dashboard</div>
+    <div class="menu-item">▤ Grade Calculator</div>
+    <div class="menu-item">◷ Performance</div>
+
+    <div class="menu-title">TOOLS</div>
+    <div class="menu-item">▧ Result Reports</div>
+    <div class="menu-item">⚙ Settings</div>
+
+    <div class="sidebar-footer">
+        GradeFlow Student Analytics<br>
+        Version 1.0.0<br><br>
+        Academic Performance Tool
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <h2>Dashboard</h2>
+        <div class="profile">Student Analytics</div>
+    </header>
+
+    <section class="welcome">
+        <h1>Academic Overview</h1>
+        <p>Calculate grades and monitor student performance.</p>
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <small>Total Subjects</small>
+            <h2 id="subjectCount">5</h2>
+        </div>
+
+        <div class="card">
+            <small>Maximum Marks</small>
+            <h2 id="maxMarks">500</h2>
+        </div>
+
+        <div class="card">
+            <small>Passing Marks</small>
+            <h2>35%</h2>
+        </div>
+    </section>
+
+    <section class="content">
+
+        <div class="panel">
+            <h3>Student Information</h3>
+
+            <label>Student Name</label>
+            <input type="text" id="studentName"
+                   placeholder="Enter student name">
+
+            <label>Register Number</label>
+            <input type="text" id="registerNo"
+                   placeholder="Enter register number">
+
+            <h3 style="margin-top:15px;">Subject Marks</h3>
+
+            <div id="subjects">
+
+                <div class="subject-row">
+                    <input type="text" value="Tamil" class="subject">
+                    <input type="number" placeholder="Marks"
+                           class="mark" min="0" max="100">
+                </div>
+
+                <div class="subject-row">
+                    <input type="text" value="English" class="subject">
+                    <input type="number" placeholder="Marks"
+                           class="mark" min="0" max="100">
+                </div>
+
+                <div class="subject-row">
+                    <input type="text" value="Mathematics" class="subject">
+                    <input type="number" placeholder="Marks"
+                           class="mark" min="0" max="100">
+                </div>
+
+                <div class="subject-row">
+                    <input type="text" value="Science" class="subject">
+                    <input type="number" placeholder="Marks"
+                           class="mark" min="0" max="100">
+                </div>
+
+                <div class="subject-row">
+                    <input type="text" value="Computer Science" class="subject">
+                    <input type="number" placeholder="Marks"
+                           class="mark" min="0" max="100">
+                </div>
+
+            </div>
+
+            <button class="primary" onclick="calculateResult()">
+                Calculate Academic Result
+            </button>
+
+            <div class="result" id="result">
+                <h3>Student Result Report</h3>
+                <h2 id="grade"></h2>
+                <p id="resultName"></p>
+                <p id="resultReg"></p>
+                <p id="total"></p>
+                <p id="percentage"></p>
+                <p id="status"></p>
+
+                <div class="result-actions">
+                    <button class="secondary" onclick="window.print()">
+                        Print Report
+                    </button>
+                    <button class="secondary" onclick="downloadReport()">
+                        Download Report
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <h3>Performance Analytics</h3>
+
+            <small>Overall Percentage</small>
+            <h2 id="performance">0%</h2>
+
+            <div class="bar">
+                <div class="bar-fill" id="progress"></div>
+            </div>
+
+            <small>Grade Performance</small>
+            <h2 id="performanceGrade">--</h2>
+
+            <p class="note">
+                Enter student details and subject marks to calculate
+                academic performance. The result report can be printed
+                or downloaded.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+</div>
+
+<script>
+
+let reportText = "";
+
+function calculateResult() {
+
+    const name = document.getElementById("studentName").value.trim();
+    const reg = document.getElementById("registerNo").value.trim();
+
+    const subjects = document.querySelectorAll(".subject");
+    const marks = document.querySelectorAll(".mark");
+
+    if (!name || !reg) {
+        alert("Please enter student name and register number.");
+        return;
+    }
+
+    if (marks.length === 0) {
+        alert("Please add subject marks.");
+        return;
+    }
+
+    let total = 0;
+    let passed = true;
+    let report = [];
+
+    for (let i = 0; i < marks.length; i++) {
+
+        let value = marks[i].value;
+        let subjectName = subjects[i].value.trim();
+
+        if (value === "" || !subjectName) {
+            alert("Please complete all subject details.");
+            return;
+        }
+
+        let mark = Number(value);
+
+        if (!Number.isFinite(mark) || mark < 0 || mark > 100) {
+            alert("Marks must be between 0 and 100.");
+            return;
+        }
+
+        total += mark;
+
+        if (mark < 35) {
+            passed = false;
+        }
+
+        report.push(subjectName + ": " + mark);
+    }
+
+    const maximum = marks.length * 100;
+    const percentage = (total / maximum) * 100;
+
+    let grade;
+
+    if (!passed) {
+        grade = "F";
+    } else if (percentage >= 90) {
+        grade = "A+";
+    } else if (percentage >= 80) {
+        grade = "A";
+    } else if (percentage >= 70) {
+        grade = "B";
+    } else if (percentage >= 60) {
+        grade = "C";
+    } else if (percentage >= 50) {
+        grade = "D";
+    } else {
+        grade = "E";
+    }
+
+    const status = passed ? "PASS" : "FAIL";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("grade").textContent = "Grade " + grade;
+    document.getElementById("resultName").textContent = "Student: " + name;
+    document.getElementById("resultReg").textContent = "Register Number: " + reg;
+    document.getElementById("total").textContent =
+        "Total Marks: " + total + " / " + maximum;
+
+    document.getElementById("percentage").textContent =
+        "Percentage: " + percentage.toFixed(2) + "%";
+
+    document.getElementById("status").textContent = "Result: " + status;
+
+    document.getElementById("performance").textContent =
+        percentage.toFixed(2) + "%";
+
+    document.getElementById("performanceGrade").textContent = grade;
+
+    document.getElementById("progress").style.width =
+        percentage + "%";
+
+    document.getElementById("subjectCount").textContent = marks.length;
+    document.getElementById("maxMarks").textContent = maximum;
+
+    reportText =
+        "STUDENT RESULT REPORT\n" +
+        "----------------------\n" +
+        "Student: " + name + "\n" +
+        "Register Number: " + reg + "\n\n" +
+        report.join("\n") + "\n\n" +
+        "Total: " + total + " / " + maximum + "\n" +
+        "Percentage: " + percentage.toFixed(2) + "%\n" +
+        "Grade: " + grade + "\n" +
+        "Result: " + status;
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+function downloadReport() {
+
+    if (!reportText) {
+        alert("Calculate the result first.");
+        return;
+    }
+
+    const blob = new Blob([reportText], {
+        type: "text/plain"
+    });
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "student-result-report.txt";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+</script>
+
+</body>
+  </html>
